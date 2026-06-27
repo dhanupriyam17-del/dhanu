@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Travel the World of Adventure</title>
+  <link rel="stylesheet" href="styles.css">
+  
+  <style>
+    /* Admin-specific overrides */
+    .admin-dashboard-container {
+      display: none; /* Hidden until unlocked */
+    }
+    
+    .admin-unlocked .admin-dashboard-container {
+      display: block;
+    }
+    
+    .admin-unlocked .admin-lock-overlay {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ADMIN AUTH LOCK SCREEN -->
+  <div class="admin-lock-overlay" id="adminLockOverlay">
+    <div class="admin-lock-card">
+      <div class="lock-icon-wrapper">
+        🔒
+      </div>
+      <h2>Admin Authentication</h2>
+      <p>Please enter your administrative credentials to unlock booking management dashboards.</p>
+      
+      <form class="planner-form" id="adminLoginForm" onsubmit="event.preventDefault(); submitAdminLogin();">
+        <div class="form-group" style="margin-bottom: 1.25rem; text-align: left;">
+          <label>Username</label>
+          <input type="text" id="adminUsername" placeholder="e.g. admin" required>
+        </div>
+        
+        <div class="form-group" style="margin-bottom: 1.5rem; text-align: left;">
+          <label>Password</label>
+          <input type="password" id="adminPassword" placeholder="••••••••••••" required>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Authenticate Panel</button>
+      </form>
+      
+      <div style="margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted);">
+        <p>Default credentials: <strong>admin</strong> / <strong>adminpassword</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN MAIN DASHBOARD PAGE -->
+  <div class="admin-dashboard-container">
+    
+    <!-- Header Navigation -->
+    <header id="header" class="scrolled">
+      <div class="container nav-wrapper">
+        <a href="index.html" class="logo">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+          </svg>
+          <span>World Adventure <small style="font-size:0.65rem; background-color:var(--primary); color:white; padding:0.15rem 0.35rem; border-radius:4px; margin-left:0.5rem;">ADMIN</small></span>
+        </a>
+        
+        <nav>
+          <ul>
+            <li><a href="#" class="active">Booking Manager</a></li>
+            <li><a href="index.html">View Customer Portal</a></li>
+          </ul>
+        </nav>
+        
+        <div class="nav-actions">
+          <!-- Currency Indicator -->
+          <div class="currency-selector" id="currencyToggle" title="Toggle price presentation modes">
+            <div class="currency-option active" data-currency="USD">USD ($)</div>
+            <div class="currency-option" data-currency="INR">INR (₹)</div>
+          </div>
+          
+          <button class="btn btn-outline" onclick="performAdminLogout()" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Logout Panel</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Content Area -->
+    <main class="container" style="padding-bottom: 5rem;">
+      
+      <!-- Top Title Bar -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2.5rem; margin-top:2.5rem; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h1 style="font-size: 2.2rem; color: var(--text-main);">Travel Booking Management</h1>
+          <p style="color:var(--text-muted); font-size:0.95rem;">Approve, reject, or delete customer booking registrations in real-time.</p>
+        </div>
+        <button class="btn btn-primary" onclick="loadAdminDashboardData()">🔄 Refresh Listings</button>
+      </div>
+      
+      <!-- Summary Statistics Row -->
+      <div class="admin-stats-grid">
+        <div class="admin-stat-card">
+          <div class="stat-icon" style="background-color: var(--primary);">📋</div>
+          <div>
+            <div class="admin-stat-number" id="statTotalBookings">0</div>
+            <div class="admin-stat-label">Total Bookings</div>
+          </div>
+        </div>
+        
+        <div class="admin-stat-card">
+          <div class="stat-icon" style="background-color: var(--success);">💰</div>
+          <div>
+            <div class="admin-stat-number" id="statTotalRevenue">$0 USD</div>
+            <div class="admin-stat-label">Total Sales Volume</div>
+          </div>
+        </div>
+        
+        <div class="admin-stat-card">
+          <div class="stat-icon" style="background-color: #f59e0b;">⏳</div>
+          <div>
+            <div class="admin-stat-number" id="statPendingCount">0</div>
+            <div class="admin-stat-label">Pending Reviews</div>
+          </div>
+        </div>
+        
+        <div class="admin-stat-card">
+          <div class="stat-icon" style="background-color: var(--danger);">🛡️</div>
+          <div>
+            <div class="admin-stat-number" id="statInsuranceCount">0</div>
+            <div class="admin-stat-label">Insured Enquiries</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Bookings Grid Table -->
+      <div class="admin-table-card">
+        <div class="table-header-bar">
+          <h3>Customer Submission Ledger</h3>
+          <div class="table-actions">
+            <!-- Filter selectors -->
+            <select id="adminFilterStatus" onchange="filterAdminTableRows()" style="padding:0.5rem 1rem; border:1px solid var(--border-color); border-radius:var(--radius-sm); outline:none; font-size:0.85rem; font-weight:600; cursor:pointer;">
+              <option value="All">All Status Tiers</option>
+              <option value="Pending">Pending Audit</option>
+              <option value="Approved">Approved Status</option>
+              <option value="Rejected">Rejected Status</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="table-wrapper">
+          <table class="admin-table" id="adminBookingsTable">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Customer Contact</th>
+                <th>Package Destination</th>
+                <th>Travel Date</th>
+                <th>People</th>
+                <th>Calculated Cost</th>
+                <th>Insurance Tier</th>
+                <th>Status</th>
+                <th>Audit Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsTableBody">
+              <!-- Seeded via JS -->
+              <tr>
+                <td colspan="9" style="text-align: center; padding: 3rem 1rem; color: var(--text-muted);">
+                  Loading Customer Records...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Global Toast Notification System -->
+  <div class="toast" id="globalToast">
+    <span class="toast-icon" id="toastIcon">ℹ️</span>
+    <span class="toast-message" id="toastMessage">Default alert message</span>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

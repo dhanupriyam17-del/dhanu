@@ -1,0 +1,26 @@
+[
+  {
+    "id": "rev-178257727892455",
+    "packageId": "tokyo-japan",
+    "customerName": "Jane Smith",
+    "rating": 4,
+    "comment": "Tokyo was a wonderful mix of old and new. Highly recommend the Shinjuku hotel stay!",
+    "createdAt": "2026-06-27T16:21:18.924Z"
+  },
+  {
+    "id": "rev-1",
+    "packageId": "paris-france",
+    "customerName": "Sarah Miller",
+    "rating": 5,
+    "comment": "Paris was absolutely dreamlike! The Eiffel Tower visit and hotel Lumiere exceeded all our expectations.",
+    "createdAt": "2026-06-27T16:19:46.635Z"
+  },
+  {
+    "id": "rev-2",
+    "packageId": "bali-indonesia",
+    "customerName": "Alex Mercer",
+    "rating": 4,
+    "comment": "Incredible beaches and amazing temple tour. Highly recommend the Ubud sanctuary stay!",
+    "createdAt": "2026-06-27T16:19:46.637Z"
+  }
+]

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Embark on spectacular travels across the globe with Travel the World of Adventure. Explore premium family packages, solo trails, budget friendly retreats, and friendly trips.">
+  <title>Travel the World of Adventure | Premium Travel Agency</title>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header id="header">
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+        <span>World Adventure</span>
+      </a>
+      
+      <nav>
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#packages">Destinations</a></li>
+          <li><a href="#stays">Stays</a></li>
+          <li><a href="#planner">Itinerary Planner</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <!-- Currency Converter -->
+        <div class="currency-selector" id="currencyToggle" title="Click to toggle currency">
+          <div class="currency-option active" data-currency="USD">USD ($)</div>
+          <div class="currency-option" data-currency="INR">INR (₹)</div>
+        </div>
+        
+        <!-- Wishlist Button -->
+        <button class="wishlist-btn" id="openWishlistBtn" title="View Wishlist">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="wishlist-count" id="wishlistCount">0</span>
+        </button>
+        
+        <!-- Admin Panel Portal Button -->
+        <a href="admin.html" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Admin Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-shapes">
+      <div class="floating-circle c1"></div>
+      <div class="floating-circle c2"></div>
+    </div>
+    
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+          Start Your Adventure Today
+        </div>
+        <h1>Travel the World <br>of <span>Adventure</span></h1>
+        <p>Unleash your curiosity and map out journeys across pristine islands, snowy alpine trails, bustling cyberpunk metropolises, and ancient historic ruins.</p>
+        <div class="hero-cta">
+          <a href="#packages" class="btn btn-primary">Explore Packages</a>
+          <a href="#planner" class="btn btn-secondary">Plan Itinerary</a>
+        </div>
+      </div>
+      
+      <div class="hero-image-wrapper">
+        <div class="hero-image-card">
+          <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=800&q=80" alt="Beautiful travel adventure scenery">
+        </div>
+        <!-- Floating Stats Cards -->
+        <div class="floating-stat-card sc-1">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-info">
+            <span>Customer Rating</span>
+            <strong>4.9/5 Trust Score</strong>
+          </div>
+        </div>
+        <div class="floating-stat-card sc-2">
+          <div class="stat-icon orange">✈️</div>
+          <div class="stat-info">
+            <span>Active Destinations</span>
+            <strong>10+ World Wonders</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Bar Overlap Section -->
+  <div class="container search-container">
+    <div class="search-glass-wrapper">
+      <form class="search-form" id="searchForm" onsubmit="event.preventDefault();">
+        
+        <div class="search-input-group">
+          <label>Where To?</label>
+          <div class="search-input-field">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            <input type="text" id="searchDestination" placeholder="Country, city, attractions...">
+          </div>
+        </div>
+
+        <div class="search-input-group">
+          <label>Trip Category</label>
+          <div class="search-input-field">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 6V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H2v15c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6h-6zM9 4h6v2H9V4zm11 17H4V8h16v13z"/></svg>
+            <select id="searchCategory">
+              <option value="All">All Categories</option>
+              <option value="Family Trip">Family Trip</option>
+              <option value="Budget-Friendly Trip">Budget-Friendly Trip</option>
+              <option value="Friends Trip">Friends Trip</option>
+              <option value="Solo Trip">Solo Trip</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-input-group">
+          <label>Max Budget</label>
+          <div class="search-input-field">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 1.04-.9 1.77-2.7 1.77-1.96 0-2.71-.97-2.8-2.3H6.53c.08 2.01 1.39 3.51 3.47 4.01V21h3v-2.15c2.01-.39 3.53-1.57 3.53-3.71 0-2.69-2.07-3.66-4.73-4.24z"/></svg>
+            <select id="searchBudget">
+              <option value="Any">Any Budget</option>
+              <option value="Low">Economy (< $700 / ₹55k)</option>
+              <option value="Medium">Moderate ($700-$1200 / ₹55k-₹100k)</option>
+              <option value="High">Premium (> $1200 / ₹100k)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-input-group">
+          <label>Best Season</label>
+          <div class="search-input-field">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-12.37c-.39-.39-1.02-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41z"/></svg>
+            <select id="searchSeason">
+              <option value="Any">Any Month / Season</option>
+              <option value="spring">Spring (Mar - May)</option>
+              <option value="summer">Summer (Jun - Aug)</option>
+              <option value="autumn">Autumn (Sep - Nov)</option>
+              <option value="winter">Winter (Dec - Feb)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary search-btn" id="applySearchBtn">
+          Apply Filters
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Featured Travel Packages Section -->
+  <section id="packages">
+    <div class="container">
+      <div class="section-header">
+        <h2>Featured Adventure Packages</h2>
+        <p>Curated journeys configured with boutique stays, expert guides, and dynamic adventure schedules. Filter by trip category below.</p>
+      </div>
+      
+      <!-- Category Tabs -->
+      <div class="categories-tabs">
+        <button class="category-tab active" data-category="All">
+          🌎 All Trips
+        </button>
+        <button class="category-tab" data-category="Family Trip">
+          👨‍👩‍👧‍👦 Family Trip
+        </button>
+        <button class="category-tab" data-category="Budget-Friendly Trip">
+          💸 Budget Friendly
+        </button>
+        <button class="category-tab" data-category="Friends Trip">
+          🎒 Friends Trip
+        </button>
+        <button class="category-tab" data-category="Solo Trip">
+          🧭 Solo Trip
+        </button>
+      </div>
+
+      <!-- 3D Card Packages Container -->
+      <div class="packages-grid" id="packagesGrid">
+        <!-- Rendered Dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Recommended Stays Section -->
+  <section id="stays" style="background-color: white;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Recommended Hotels & Boutique Stays</h2>
+        <p>Rest your mind after a long day of outdoor activities at our selected five-star resorts and cozy organic cabins.</p>
+      </div>
+      
+      <div class="stays-grid" id="staysGrid">
+        <!-- Rendered Dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Itinerary Planner & Budget Calculator -->
+  <section id="planner" class="planner-section">
+    <div class="container planner-grid">
+      
+      <!-- Budget Calculator Form -->
+      <div class="planner-card">
+        <h3>Adventure Planner</h3>
+        <p>Configure custom itinerary parameters and estimate your average spending requirements automatically.</p>
+        
+        <form class="planner-form" id="plannerForm">
+          <div class="form-group">
+            <label>Select Target Destination</label>
+            <select id="planDestination">
+              <!-- Seeded from packages -->
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Stay Type Duration</label>
+            <select id="planDuration">
+              <option value="3">3 Days (Quick Weekend)</option>
+              <option value="5" selected>5 Days (Standard Trip)</option>
+              <option value="7">7 Days (Full Explorer)</option>
+              <option value="10">10 Days (Deep Adventure)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Accommodation Preference</label>
+            <select id="planAccomodation">
+              <option value="Hostel" data-price-usd="25" data-price-inr="2000">Backpacker Hostel ($25 / ₹2,000 per night)</option>
+              <option value="Standard" data-price-usd="75" data-price-inr="6000" selected>Premium Hotel ($75 / ₹6,000 per night)</option>
+              <option value="Luxury" data-price-usd="200" data-price-inr="16000">Luxury Resort ($200 / ₹16,000 per night)</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label>Daily Activity Intensity</label>
+            <select id="planActivity">
+              <option value="Low" data-price-usd="20" data-price-inr="1600">Light Sightseeing ($20 / ₹1,600 / day)</option>
+              <option value="Medium" data-price-usd="50" data-price-inr="4000" selected>Moderate Trekking & Tours ($50 / ₹4,000 / day)</option>
+              <option value="High" data-price-usd="100" data-price-inr="8000">Extreme Adventure Sports ($100 / ₹8,000 / day)</option>
+            </select>
+          </div>
+          
+          <div class="budget-summary">
+            <div class="budget-summary-row">
+              <span>Hotel Stay Cost:</span>
+              <span id="calcHotelPrice">$0</span>
+            </div>
+            <div class="budget-summary-row">
+              <span>Activities Total:</span>
+              <span id="calcActivityPrice">$0</span>
+            </div>
+            <div class="budget-summary-row">
+              <span>Estimated Total Cost:</span>
+              <span id="calcTotalPrice">$0</span>
+            </div>
+          </div>
+          
+          <button type="button" class="btn btn-primary" id="generateItineraryBtn">Generate Day-By-Day Itinerary</button>
+        </form>
+      </div>
+      
+      <!-- Day-by-Day Itinerary Output -->
+      <div class="itinerary-output">
+        <!-- Placeholder State -->
+        <div class="itinerary-placeholder" id="itineraryPlaceholder">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+          </svg>
+          <h3>Your Custom Itinerary Awaits</h3>
+          <p>Fill out the adventure planner parameters on the left and click "Generate" to visualize a day-by-day travel plan.</p>
+        </div>
+        
+        <!-- Results Output State -->
+        <div class="itinerary-results" id="itineraryResults">
+          <div class="itinerary-header">
+            <div>
+              <h3 id="itineraryOutputTitle">Paris, France</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);" id="itineraryOutputSubtitle">5 Days Custom Package Itinerary</p>
+            </div>
+            <span class="status-badge approved" id="itineraryOutputBadge">Optimized</span>
+          </div>
+          
+          <div class="itinerary-timeline" id="itineraryTimeline">
+            <!-- Timeline elements populated via JS -->
+          </div>
+          
+          <div class="itinerary-actions">
+            <button class="btn btn-outline" id="printItineraryBtn">🖨️ Print Plan</button>
+            <button class="btn btn-primary" id="bookItineraryBtn">Book This Trip Now</button>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Travel Insurance Module -->
+  <section id="insurance" style="background-color: white;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Comprehensive Travel Insurance Info</h2>
+        <p>Safeguard your travels against extreme events, medical expenses, baggage delays, and cancellation costs.</p>
+      </div>
+      
+      <div class="insurance-grid">
+        <div class="insurance-card">
+          <h3>Basic Shield Cover</h3>
+          <div class="insurance-price">$19 <span>/ person</span></div>
+          <ul class="insurance-benefits">
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Emergency Medical Care ($50k)</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Baggage Delay Compensation</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> 24/7 Helpline Support</li>
+          </ul>
+          <button class="btn btn-outline select-insurance-btn" data-type="Basic Shield Cover">Select This Plan</button>
+        </div>
+        
+        <div class="insurance-card featured">
+          <span class="insurance-badge">Recommended</span>
+          <h3>Extreme Sport Cover</h3>
+          <div class="insurance-price">$49 <span>/ person</span></div>
+          <ul class="insurance-benefits">
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> All Medical Cover ($250k)</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Paragliding & Scuba Activities</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Trip Interruption Insurance</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Loss of Passport Insurance</li>
+          </ul>
+          <button class="btn btn-primary select-insurance-btn" data-type="Extreme Sport Cover">Select This Plan</button>
+        </div>
+        
+        <div class="insurance-card">
+          <h3>Elite Family Shield</h3>
+          <div class="insurance-price">$89 <span>/ group</span></div>
+          <ul class="insurance-benefits">
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Global Medical Umbrella ($1M)</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Full Family Group Coverage</li>
+            <li><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg> Flight Delay Full Reimbursement</li>
+          </ul>
+          <button class="btn btn-outline select-insurance-btn" data-type="Elite Family Shield">Select This Plan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Travel Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Travel gallery</h2>
+        <p>Captivating shots captured by our wanderers and adventure teams during past trips across continents.</p>
+      </div>
+      
+      <div class="gallery-grid">
+        <div class="gallery-item col-span-2 row-span-2">
+          <img src="https://images.unsplash.com/photo-1530731141654-5961b696687d?auto=format&fit=crop&w=800&q=80" alt="Scenic view of historical structures">
+          <div class="gallery-overlay">
+            <h4>Historical Marvels</h4>
+            <p>Exploring ancient structural designs</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Ocean tropical view">
+          <div class="gallery-overlay">
+            <h4>Coastal Serenity</h4>
+            <p>Turquoise tropical shorelines</p>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="Lush nature forests">
+          <div class="gallery-overlay">
+            <h4>Lush Valleys</h4>
+            <p>Hills covered in organic growth</p>
+          </div>
+        </div>
+        <div class="gallery-item row-span-2">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=80" alt="Snowy alpine mountains">
+          <div class="gallery-overlay">
+            <h4>Alpine Heights</h4>
+            <p>Glaciers and deep white ranges</p>
+          </div>
+        </div>
+        <div class="gallery-item col-span-2">
+          <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=800&q=80" alt="City neon street look">
+          <div class="gallery-overlay">
+            <h4>Cyberpunk Cityscapes</h4>
+            <p>Neon architecture and electric hubs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Reviews Section -->
+  <section id="reviews" class="reviews-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Customer Reviews & Ratings</h2>
+        <p>Check out authentic feedback shared by verified travelers who toured with our adventure packages.</p>
+      </div>
+      
+      <!-- Review Cards List -->
+      <div class="reviews-slider" id="reviewsContainer">
+        <!-- Seeded dynamically via JS -->
+      </div>
+      
+      <!-- Submit a Review Form -->
+      <div class="review-form-container">
+        <h3>Submit Your Feedback</h3>
+        <form id="reviewForm" onsubmit="event.preventDefault();">
+          
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label>Select Visited Package</label>
+            <select id="reviewPackageId" required>
+              <!-- Seeded from JS -->
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label>Your Name</label>
+            <input type="text" id="reviewAuthorName" placeholder="Enter your full name" required>
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label>Star Rating</label>
+            <div class="star-rating-input" id="starRatingInput">
+              <span data-star="1">★</span>
+              <span data-star="2">★</span>
+              <span data-star="3">★</span>
+              <span data-star="4">★</span>
+              <span data-star="5" class="active">★</span>
+            </div>
+            <input type="hidden" id="reviewRatingVal" value="5">
+          </div>
+          
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label>Review Description</label>
+            <textarea id="reviewCommentText" rows="4" style="width:100%; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding:0.75rem; font-size:0.9rem; outline:none; resize:none;" placeholder="Tell us about your stays, activities, and guides..." required></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Review</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick answers regarding custom plans, insurance activations, refund conditions, and booking revisions.</p>
+      </div>
+      
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What documents are needed to fly internationally?</span>
+            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+          <div class="faq-answer">
+            <p>You require a valid national passport (minimum 6 months validity from date of entry), a relevant destination visa if applicable, flight ticket confirmations, and valid travel insurance prints.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Are meals and flight costs included in the packages?</span>
+            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+          <div class="faq-answer">
+            <p>Starting package rates cover accommodation, listed sightseeing activities, local entry tickets, and breakfasts. Flights and dinners must be booked individually unless specified otherwise in custom itineraries.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I customize activities after processing bookings?</span>
+            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+          <div class="faq-answer">
+            <p>Absolutely! Get in touch with our operations desk up to 72 hours prior to departures to swap activities or extend hotel nights. Adjustments are subject to availability and current hotel season tariffs.</p>
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What is the cancelation and refund policy?</span>
+            <svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+          <div class="faq-answer">
+            <p>Full refunds are issued for cancellations requested 30 days prior. Inside 30 days, tier deductions apply (50% refund at 15-29 days, 0% refund inside 7 days before target travel dates).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Enquiry Form Page Section -->
+  <section id="contact" class="booking-section">
+    <div class="container booking-grid">
+      <div class="booking-info">
+        <h2>Start Mapping Your Next Escape</h2>
+        <p>Submit your parameters, and a senior travel advisor will customize a daily route map, hotel tier choice, and flight connection guidelines within 24 hours.</p>
+        
+        <div class="contact-details">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div class="contact-text">
+              <h4>Call Center Desk</h4>
+              <p>+1 (800) 555-ADVENTURE / +91 98765-43210</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div class="contact-text">
+              <h4>Advisory Email</h4>
+              <p>explore@worldadventure.com</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div class="contact-text">
+              <h4>Global Office HQ</h4>
+              <p>102 Sky Tower, Marine Drive, California, USA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contact Card Form -->
+      <div class="booking-form-card">
+        <h3>General Enquiry Form</h3>
+        <form id="contactForm" onsubmit="event.preventDefault(); submitGeneralEnquiry();">
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label>Name</label>
+            <input type="text" id="contactName" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label>Email Address</label>
+            <input type="email" id="contactEmail" placeholder="name@domain.com" required>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.25rem;">
+            <label>Interested Destination</label>
+            <select id="contactDestination">
+              <!-- Seeded dynamically -->
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 1.5rem;">
+            <label>Enquiry Details / Questions</label>
+            <textarea id="contactMessage" rows="4" style="width:100%; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding:0.75rem; font-size:0.9rem; outline:none; resize:none;" placeholder="Tell us about the number of travelers, budget constraints, or visual interests..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Submit Message</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+          </svg>
+          <span>World Adventure</span>
+        </a>
+        <p>Premium travel planning boutique helping global travelers cross off wonders of the world safely since 2012.</p>
+        <div class="footer-socials">
+          <a href="#">📘</a>
+          <a href="#">📸</a>
+          <a href="#">🐦</a>
+          <a href="#">🎥</a>
+        </div>
+      </div>
+      
+      <div class="footer-col">
+        <h3>Trip Categories</h3>
+        <ul>
+          <li><a href="#packages">👨‍👩‍👧‍👦 Family Trips</a></li>
+          <li><a href="#packages">💸 Budget Friendly Trips</a></li>
+          <li><a href="#packages">🎒 Friends Outings</a></li>
+          <li><a href="#packages">🧭 Solo Adventures</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h3>Support & Info</h3>
+        <ul>
+          <li><a href="#faq">Frequently Asked FAQ</a></li>
+          <li><a href="#insurance">Travel Insurance Shield</a></li>
+          <li><a href="#contact">Emergency Contact Lines</a></li>
+          <li><a href="#planner">Itinerary Custom Tool</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Wanderer Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Corporate Travel Plans</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Travel the World of Adventure Inc. All rights reserved.</p>
+      <nav>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Cookie Policies</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Booking Modal Popup -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal-content">
+      <button class="modal-close" id="closeBookingModalBtn">&times;</button>
+      <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;" id="modalPackageTitle">Book Trip: Paris, France</h3>
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;" id="modalPackageSubtitle">6 Days / 5 Nights package configuration</p>
+      
+      <form class="planner-form" id="bookingEnquiryForm">
+        <input type="hidden" id="bookingPackageId">
+        <input type="hidden" id="bookingPackageName">
+        <input type="hidden" id="bookingBaseUSD">
+        <input type="hidden" id="bookingBaseINR">
+        
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="bookingCustomerName" placeholder="Enter your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="bookingCustomerEmail" placeholder="name@domain.com" required>
+        </div>
+        
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="bookingCustomerPhone" placeholder="+91 98765-43210" required>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 1rem;">
+          <div class="form-group">
+            <label>Departure Date</label>
+            <input type="date" id="bookingTravelDate" required>
+          </div>
+          <div class="form-group">
+            <label>Travellers</label>
+            <input type="number" id="bookingTravellers" min="1" max="12" value="1" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Add Insurance Level</label>
+          <select id="bookingInsurance">
+            <option value="Basic" selected>None / Basic Shield Cover (No charge)</option>
+            <option value="Extreme Sport Cover">Extreme Sport Cover (+$49/person)</option>
+            <option value="Elite Family Shield">Elite Family Shield (+$89/group)</option>
+          </select>
+        </div>
+        
+        <div class="budget-summary" style="margin-top: 1rem;">
+          <div class="budget-summary-row" style="font-weight: 800; font-size: 1.1rem; border:none; padding:0;">
+            <span>Estimated Total:</span>
+            <span id="bookingTotalVal">$0</span>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Process Booking Enquiry</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div class="drawer-overlay" id="wishlistOverlay"></div>
+  <div class="drawer" id="wishlistDrawer">
+    <div class="drawer-header">
+      <h3>Your Saved Wishlist</h3>
+      <button class="drawer-close" id="closeWishlistBtn">&times;</button>
+    </div>
+    
+    <div class="drawer-items" id="wishlistItemsContainer">
+      <!-- Populated via JS -->
+      <div style="text-align:center; padding-top:4rem; color:var(--text-muted);">
+        <p>No items added to favorites yet. Click the heart icon on any package to save here!</p>
+      </div>
+    </div>
+    
+    <div class="drawer-footer">
+      <button class="btn btn-primary" style="width: 100%;" id="bookWishlistAllBtn">Inquire About Wishlist Trips</button>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification System -->
+  <div class="toast" id="globalToast">
+    <span class="toast-icon" id="toastIcon">ℹ️</span>
+    <span class="toast-message" id="toastMessage">Default alert message</span>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>

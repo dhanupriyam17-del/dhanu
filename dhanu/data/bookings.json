@@ -1,0 +1,32 @@
+[
+  {
+    "id": "BK-1782577220136441",
+    "packageId": "paris-france",
+    "packageName": "Paris, France",
+    "customerName": "Test User",
+    "customerEmail": "test@example.com",
+    "customerPhone": "+1234567890",
+    "travelDate": "2026-09-10",
+    "travellers": 2,
+    "totalPriceUSD": 2400,
+    "totalPriceINR": 198000,
+    "insuranceType": "Basic",
+    "status": "Approved",
+    "createdAt": "2026-06-27T16:20:20.136Z"
+  },
+  {
+    "id": "BK-1782577541788989",
+    "packageId": "bali-indonesia",
+    "packageName": "Bali, Indonesia",
+    "customerName": "dhanupriya M",
+    "customerEmail": "dhanupriyam17@gmail.com",
+    "customerPhone": "+919894315079",
+    "travelDate": "2026-07-17",
+    "travellers": 1,
+    "totalPriceUSD": 650,
+    "totalPriceINR": 54000,
+    "insuranceType": "Basic",
+    "status": "Pending",
+    "createdAt": "2026-06-27T16:25:41.788Z"
+  }
+]
